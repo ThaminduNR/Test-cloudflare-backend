@@ -1,11 +1,11 @@
 import { Router } from "express";
-import { pool } from "./db.js";
+import { query } from "./db.js";
 
 export const notes = Router();
 
 // GET /api/notes
 notes.get("/", async (req, res) => {
-  const { rows } = await pool.query(
+  const { rows } = await query(
     "SELECT id, text, created_at FROM notes ORDER BY id DESC LIMIT 100"
   );
   res.json(rows);
@@ -17,7 +17,7 @@ notes.post("/", async (req, res) => {
   if (!text || text.length > 200) {
     return res.status(400).json({ error: "Text must be 1 to 200 characters" });
   }
-  const { rows } = await pool.query(
+  const { rows } = await query(
     "INSERT INTO notes (text) VALUES ($1) RETURNING id, text, created_at",
     [text]
   );
@@ -30,7 +30,7 @@ notes.delete("/:id", async (req, res) => {
   if (!Number.isInteger(id) || id < 1 || id > 2147483647) {
     return res.status(400).json({ error: "Invalid id" });
   }
-  const { rowCount } = await pool.query("DELETE FROM notes WHERE id = $1", [id]);
+  const { rowCount } = await query("DELETE FROM notes WHERE id = $1", [id]);
   if (!rowCount) return res.status(404).json({ error: "Not found" });
   res.status(204).end();
 });

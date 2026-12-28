@@ -9,7 +9,9 @@
     "start": "node --env-file-if-exists=.env src/server.js",
     "dev": "concurrently -k -n db,api \"npm run db:local\" \"node --watch --env-file-if-exists=.env src/server.js\"",
     "db:local": "node scripts/local-db.js",
-    "db:setup": "node --env-file-if-exists=.env scripts/setup-db.js"
+    "db:setup": "node --env-file-if-exists=.env scripts/setup-db.js",
+    "dev:worker": "wrangler dev --port 3000",
+    "deploy": "wrangler deploy"
   },
   "dependencies": {
     "cors": "^2.8.6",
@@ -19,6 +21,7 @@
   "devDependencies": {
     "@electric-sql/pglite": "^0.6.4",
     "@electric-sql/pglite-socket": "^0.3.5",
-    "concurrently": "^10.1.0"
+    "concurrently": "^10.1.0",
+    "wrangler": "^4.177.0"
   }
 }

@@ -1,0 +1,13 @@
+# The name must match the Worker name in the Cloudflare dashboard
+name = "test-cloudflare-backend"
+main = "src/worker.js"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+# Shows errors in the dashboard under Observability
+[observability]
+enabled = true
+
+# Add these in the dashboard as secrets, never in this file:
+#   DATABASE_URL     Postgres connection string
+#   FRONTEND_ORIGIN  website address, e.g. https://my-site.pages.dev

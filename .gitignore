@@ -1,7 +1,11 @@
 # Packages
 node_modules/
 
+# Cloudflare local files
+.wrangler/
+
 # Secrets
+.dev.vars
 .env
 .env.*
 !.env.example
